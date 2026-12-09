@@ -5,5 +5,5 @@ import type { Menu } from "./types";
 export const menus: Menu[] = [
   { id: 1, name: "아메리카노", price: 3000, category: "coffee" },
   { id: 2, name: "카페라떼", price: 5000, category: "coffee" },
-  { id: 1, name: "레몬티", price: 4000, category: "tea" },
+  { id: 3, name: "레몬티", price: 4000, category: "tea" },
 ];
