@@ -11,7 +11,6 @@ import type { Menu } from "./lib/cafeTypes";
 
 // 커스텀 훅 가져오기
 import { useCart } from "./hooks/useCart";
-import { menus } from "./data/menus";
 import { CustomerInfo } from "./components/CustomerInfo";
 
 function App() {
@@ -40,7 +39,13 @@ function App() {
         const data: Menu[] = await res.json();
         setRemoteMenus(data);
       } catch (e) {
-        setRemoteMenus(menus);
+        // 파이썬 서버에서 로딩 실패 했을 경우 public 폴더에 있는 JSON 로딩
+        // public 폴더 빌드 시 그대로 배포
+        // /public/menus.json /menus.json
+        const localDB = await fetch("/menus.json", { cache: "no-store" });
+        const localData: Menu[] = await localDB.json();
+        setRemoteMenus(localData);
+        // setRemoteMenus(menus);
         // 오류 메시지
         setError(e instanceof Error ? e.message : "알 수 없는 오류");
       } finally {
