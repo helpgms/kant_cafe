@@ -122,3 +122,18 @@ npm run dev
 ```text
 http://localhost:5173
 ```
+
+## 🚀 Build & Deploy
+
+### 빌드
+```bash
+npm run build
+```
+
+### 빌드 결과 확인
+```bash
+npm run preview
+```
+
+- 접속 주소: http://localhost:4173
+- 생성된 `dist/` 폴더를 호스팅 서버에 배포
